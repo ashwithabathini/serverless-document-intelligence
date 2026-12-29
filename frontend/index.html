@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Document Intelligence — demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 760px; padding: 0 1rem; }
+  textarea { width: 100%; height: 220px; font-family: monospace; }
+  button { margin: 0.75rem 0; padding: 0.5rem 1.25rem; }
+  pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+  .note { color: #555; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<h1>Document Intelligence</h1>
+<p class="note">
+  Minimal local demo page (vanilla JS stand-in). The production frontend is
+  a React/TypeScript app calling the same HTTP handler contract:
+  POST {document_text} &rarr; {fields}. Point <code>API_URL</code> at the
+  deployed function to use this page against it.
+</p>
+<textarea id="doc">Acme Industrial Co
+INVOICE
+Invoice Number: INV-2024-5506
+Invoice Date: 05/06/2026
+Due Date: 06/05/2026
+
+  Freight surcharge            USD 1935.61
+
+Subtotal: USD 1935.61
+Tax: USD 0.00
+Total Due: USD 1935.61</textarea>
+<br>
+<button id="go">Extract fields</button>
+<pre id="out">Results will appear here.</pre>
+<script>
+  const API_URL = "/api/extract"; // deployed function endpoint
+  document.getElementById("go").addEventListener("click", async () => {
+    const out = document.getElementById("out");
+    out.textContent = "Extracting...";
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          document_text: document.getElementById("doc").value,
+        }),
+      });
+      out.textContent = JSON.stringify(await res.json(), null, 2);
+    } catch (err) {
+      out.textContent =
+        "No function endpoint reachable at " + API_URL +
+        ". Run the pipeline locally instead: python3 run_experiment.py";
+    }
+  });
+</script>
+</body>
+</html>
