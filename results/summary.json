@@ -1,0 +1,135 @@
+{
+  "accuracy_runs": [
+    {
+      "cer": 0.0,
+      "documents": 600,
+      "field_accuracy": 1.0,
+      "document_accuracy_all_fields_exact": 1.0,
+      "per_field_accuracy": {
+        "vendor": 1.0,
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "subtotal_cents": 1.0,
+        "tax_cents": 1.0,
+        "total_cents": 1.0
+      },
+      "per_field_coverage": {
+        "vendor": 1.0,
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "subtotal_cents": 1.0,
+        "tax_cents": 1.0,
+        "total_cents": 1.0
+      },
+      "cpu_seconds_total": 1.153,
+      "cpu_ms_per_document": 1.92
+    },
+    {
+      "cer": 0.01,
+      "documents": 600,
+      "field_accuracy": 0.9429,
+      "document_accuracy_all_fields_exact": 0.69,
+      "per_field_accuracy": {
+        "vendor": 0.9717,
+        "invoice_number": 0.9417,
+        "invoice_date": 0.9167,
+        "due_date": 0.9033,
+        "subtotal_cents": 0.955,
+        "tax_cents": 0.9717,
+        "total_cents": 0.94
+      },
+      "per_field_coverage": {
+        "vendor": 1.0,
+        "invoice_number": 0.9417,
+        "invoice_date": 0.9217,
+        "due_date": 0.9083,
+        "subtotal_cents": 0.985,
+        "tax_cents": 0.9817,
+        "total_cents": 0.98
+      },
+      "cpu_seconds_total": 1.147,
+      "cpu_ms_per_document": 1.91
+    },
+    {
+      "cer": 0.02,
+      "documents": 600,
+      "field_accuracy": 0.8848,
+      "document_accuracy_all_fields_exact": 0.4617,
+      "per_field_accuracy": {
+        "vendor": 0.93,
+        "invoice_number": 0.865,
+        "invoice_date": 0.8617,
+        "due_date": 0.8083,
+        "subtotal_cents": 0.9133,
+        "tax_cents": 0.9433,
+        "total_cents": 0.8717
+      },
+      "per_field_coverage": {
+        "vendor": 1.0,
+        "invoice_number": 0.865,
+        "invoice_date": 0.8667,
+        "due_date": 0.815,
+        "subtotal_cents": 0.97,
+        "tax_cents": 0.975,
+        "total_cents": 0.965
+      },
+      "cpu_seconds_total": 1.159,
+      "cpu_ms_per_document": 1.93
+    },
+    {
+      "cer": 0.05,
+      "documents": 600,
+      "field_accuracy": 0.7438,
+      "document_accuracy_all_fields_exact": 0.16,
+      "per_field_accuracy": {
+        "vendor": 0.8483,
+        "invoice_number": 0.7017,
+        "invoice_date": 0.6367,
+        "due_date": 0.6417,
+        "subtotal_cents": 0.7633,
+        "tax_cents": 0.875,
+        "total_cents": 0.74
+      },
+      "per_field_coverage": {
+        "vendor": 1.0,
+        "invoice_number": 0.7017,
+        "invoice_date": 0.66,
+        "due_date": 0.6583,
+        "subtotal_cents": 0.8967,
+        "tax_cents": 0.925,
+        "total_cents": 0.905
+      },
+      "cpu_seconds_total": 1.132,
+      "cpu_ms_per_document": 1.89
+    }
+  ],
+  "scaling_runs": [
+    {
+      "instances": 1,
+      "documents": 240,
+      "wall_seconds": 13.0,
+      "reduction_vs_sequential_pct": 0.0
+    },
+    {
+      "instances": 2,
+      "documents": 240,
+      "wall_seconds": 6.721,
+      "reduction_vs_sequential_pct": 48.3
+    },
+    {
+      "instances": 4,
+      "documents": 240,
+      "wall_seconds": 3.569,
+      "reduction_vs_sequential_pct": 72.5
+    },
+    {
+      "instances": 8,
+      "documents": 240,
+      "wall_seconds": 2.009,
+      "reduction_vs_sequential_pct": 84.5
+    }
+  ],
+  "notes": "Synthetic labelled invoices; OCR is a corruption stand-in at the stated CER. Scaling uses simulated platform constants (50ms OCR latency/doc, 400ms cold start/instance); see README."
+}
